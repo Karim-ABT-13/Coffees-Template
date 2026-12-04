@@ -1,7 +1,7 @@
 const {useState,useEffect,useRef}=React;
 const html=htm.bind(React.createElement);
-/* Chemins des images — dossier images/ */
-const URL_={logo:"images/logo.png",front:"images/front.jpg",fraise:"images/fraise.jpg",lotus:"images/lotus.jpg",pista:"images/pista.jpg",trio:"images/trio.jpg",pancake:"images/pancake.jpg",fruits:"images/fruits.jpg",trays:"images/trays.jpg",orange:"images/orange.jpg",diabolo:"images/diabolo.jpg"};
+/* Chemins des images : même dossier que index.html */
+const URL_={logo:"logo.png",front:"front.jpg",fraise:"fraise.jpg",lotus:"lotus.jpg",pista:"pista.jpg",trio:"trio.jpg",pancake:"pancake.jpg",fruits:"fruits.jpg",trays:"trays.jpg",orange:"orange.jpg",diabolo:"diabolo.jpg"};
 const HERO={backgroundImage:"url("+URL_.front+")"};
 const MAPS="https://maps.app.goo.gl/Z13DSxhkeiVGJ7Bq8",IG="https://www.instagram.com/squar_coffee?jplx=MXAxYWxxY2I3M3pjNg==";
 const MENU=[
