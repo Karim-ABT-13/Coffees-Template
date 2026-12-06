@@ -14,9 +14,16 @@ const MENU=[
  ["diabolo","b","Diabolo","ديابولو","Citron, menthe et glaçons, pour une pause fraîcheur.","ليمون ونعناع وثلج لاستراحة منعشة."]
 ];
 const GAL=["front","trays","pancake","fruits","orange","diabolo","lotus","pista"];
-const NAV=[["top","n0"],["menu","n1"],["galerie","n2"],["avis","n3"],["contact","n4"]];
+const PHONE="0552564675",PHONE_FMT="0552 56 46 75";
+const EVENTS=[
+ ["fraise","Rendez-vous romantique","موعد رومانسي","Une table pour deux, dans un cadre calme et soigné.","طاولة لشخصين في أجواء هادئة وأنيقة."],
+ ["trays","Réunion de famille","تجمع عائلي","Réunissez toute la famille autour de desserts et de boissons.","اجمعوا العائلة حول الحلويات والمشروبات."],
+ ["diabolo","Soirée entre amis","سهرة مع الأصدقاء","Retrouvez vos amis, nous sommes ouverts 24h/24.","التقِ بأصدقائك، نحن مفتوحون 24 ساعة."],
+ ["trio","Anniversaire","عيد ميلاد","Fêtez votre anniversaire avec nos cheesecakes et nos desserts.","احتفل بعيد ميلادك مع التشيز كيك والحلويات."]
+];
+const NAV=[["top","n0"],["menu","n1"],["reservation","n5"],["galerie","n2"],["avis","n3"],["contact","n4"]];
 const T={
-fr:{n0:"Accueil",n1:"Menu",n2:"Galerie",n3:"Avis",n4:"Contact",go:"Itinéraire",lang:"العربية",
+fr:{n0:"Accueil",n1:"Menu",n2:"Galerie",n3:"Avis",n4:"Contact",n5:"Réserver",go:"Itinéraire",lang:"العربية",
  open:"Ouvert 24h/24, 7j/7",h1a:"Square",h1b:"Coffee",
  sub:"Café, desserts et boissons fraîches à Draâ El Mizan. Un cadre soigné, entre amis ou en famille.",
  c1:"Découvrir le menu",s1:"avis Google",s2:"Ouvert",s3:"Tizi Ouzou",
@@ -25,8 +32,8 @@ fr:{n0:"Accueil",n1:"Menu",n2:"Galerie",n3:"Avis",n4:"Contact",go:"Itinéraire",
  k:["Milkshake","Crêpes","Cadre soigné","Personnel chaleureux","Propreté"],
  gT:"En images",gP:"Nos plats, nos boissons et notre façade éclairée.",
  rT:"Ce que disent nos clients",rS:"75 avis sur Google Maps",rQ:"Mohamed Redha Taileb · 5/5 · Google Maps — « Le lieu est beau et convient aux familles et aux amis. »",
- cT:"Nous trouver",aL:"Adresse",aV:"Draâ El Mizan, Tizi Ouzou (N25)",hL:"Horaires",hV:"Ouvert 24h/24, 7j/7",iL:"Instagram",c3:"Ouvrir dans Google Maps",rights:"Tous droits réservés"},
-ar:{n0:"الرئيسية",n1:"القائمة",n2:"الصور",n3:"الآراء",n4:"اتصل بنا",go:"الاتجاهات",lang:"Français",
+ cT:"Nous trouver",aL:"Adresse",aV:"Draâ El Mizan, Tizi Ouzou (N25)",hL:"Horaires",hV:"Ouvert 24h/24, 7j/7",iL:"Instagram",c3:"Ouvrir dans Google Maps",rights:"Tous droits réservés",resT:"Réservez votre moment",resP:"Une occasion à fêter ? Appelez-nous pour réserver votre table.",resN:"Précisez la date, l’heure et le nombre de personnes.",pL:"Téléphone"},
+ar:{n0:"الرئيسية",n1:"القائمة",n2:"الصور",n3:"الآراء",n4:"اتصل بنا",n5:"احجز",go:"الاتجاهات",lang:"Français",
  open:"مفتوح 24 ساعة، 7 أيام في الأسبوع",h1a:"سكوير",h1b:"كوفي",
  sub:"قهوة وحلويات ومشروبات منعشة في ذراع الميزان. أجواء راقية للأصدقاء والعائلة.",
  c1:"اكتشف القائمة",s1:"تقييم على جوجل",s2:"مفتوح",s3:"تيزي وزو",
@@ -35,14 +42,14 @@ ar:{n0:"الرئيسية",n1:"القائمة",n2:"الصور",n3:"الآراء",
  k:["ميلك شيك","كريب","مكان أنيق","طاقم لطيف","نظافة"],
  gT:"صور المكان",gP:"أطباقنا ومشروباتنا وواجهتنا المضيئة.",
  rT:"آراء زبائننا",rS:"75 تقييماً على خرائط جوجل",rQ:"Mohamed Redha Taileb · 5/5 · خرائط جوجل",
- cT:"موقعنا",aL:"العنوان",aV:"ذراع الميزان، تيزي وزو (الطريق الوطني 25)",hL:"أوقات العمل",hV:"مفتوح 24 ساعة، 7 أيام في الأسبوع",iL:"إنستغرام",c3:"افتح في خرائط جوجل",rights:"جميع الحقوق محفوظة"}
+ cT:"موقعنا",aL:"العنوان",aV:"ذراع الميزان، تيزي وزو (الطريق الوطني 25)",hL:"أوقات العمل",hV:"مفتوح 24 ساعة، 7 أيام في الأسبوع",iL:"إنستغرام",c3:"افتح في خرائط جوجل",rights:"جميع الحقوق محفوظة",resT:"احجز لحظتك",resP:"مناسبة تريد الاحتفال بها؟ اتصل بنا لحجز طاولتك.",resN:"حدّد التاريخ والوقت وعدد الأشخاص.",pL:"الهاتف"}
 };
 const P={pin:"M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z",
  clock:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l3.8 2.3-.8 1.3L11 13V7h2z",
  ig:"M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z",
  x:"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
  fb:"M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",
- r:"M9 4l8 8-8 8",up:"M12 19V5M5 12l7-7 7 7"};
+ phone:"M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",r:"M9 4l8 8-8 8",up:"M12 19V5M5 12l7-7 7 7"};
 const Ico=({n,stroke})=>html`<svg viewBox="0 0 24 24" aria-hidden="true" fill=${stroke?"none":"currentColor"} stroke=${stroke?"currentColor":"none"} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d=${P[n]}/></svg>`;
 function useIn(th){const r=useRef(),[v,s]=useState(false);
  useEffect(()=>{const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){s(true);o.disconnect()}},{threshold:th||.12});o.observe(r.current);return()=>o.disconnect()},[]);return[r,v]}
@@ -95,10 +102,16 @@ function Contact({t}){
   <div className="cards">
    <div className="cc"><${Ico} n="pin"/><div><small>${t.aL}</small><b>${t.aV}</b></div></div>
    <div className="cc"><${Ico} n="clock"/><div><small>${t.hL}</small><b>${t.hV}</b></div></div>
+   <a className="cc" href=${"tel:"+PHONE}><${Ico} n="phone"/><div><small>${t.pL}</small><b dir="ltr">${PHONE_FMT}</b></div></a>
    <a className="cc" href=${IG} target="_blank" rel="noopener"><${Ico} n="ig"/><div><small>${t.iL}</small><b dir="ltr">@squar_coffee</b></div></a>
   </div>
   <div className="sq"><div><img src=${URL_.logo} alt="Square Coffee"/><a className="btn p" href=${MAPS} target="_blank" rel="noopener">${t.c3}</a></div></div>
  </div><//></div></section>`}
+function Reserve({t,L}){
+ const i=L==="ar"?2:1;
+ return html`<section id="reservation"><div className="wrap"><${Rv}><h2>${t.resT}</h2><p className="lead">${t.resP}</p>
+  <div className="evs">${EVENTS.map(e=>html`<article className="ev" key=${e[0]}><img src=${URL_[e[0]]} alt="" loading="lazy"/><div><h3>${e[i]}</h3><p>${e[i+2]}</p><a className="btn p sm" href=${"tel:"+PHONE}>${t.n5}</a></div></article>`)}</div>
+  <div className="note"><span>${t.resN}</span><a className="btn s sm" href=${"tel:"+PHONE} dir="ltr">${PHONE_FMT}</a></div><//></div></section>`}
 function App(){
  const[L,setL]=useState((navigator.language||"").startsWith("ar")?"ar":"fr"),[open,setOpen]=useState(false),[active,setActive]=useState("top"),[sc,setSc]=useState(false),[tp,setTp]=useState(false),t=T[L];
  useEffect(()=>{document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr"},[L]);
@@ -116,6 +129,7 @@ function App(){
  <${Menu} t=${t} L=${L}/>
  <section className="feat"><div className="wrap two"><${Rv} className="pic"><img src=${URL_.trio} alt="Cheesecakes fraise, pistache et lotus"/><//>
   <${Rv} delay=${120}><h2>${t.fT}</h2><p className="lead" style=${{marginBottom:0}}>${t.fP}</p><div className="chips">${t.k.map(x=>html`<span key=${x}>${x}</span>`)}</div><//></div></section>
+ <${Reserve} t=${t} L=${L}/>
  <${Gallery} t=${t}/>
  <section id="avis" className="feat"><div className="wrap"><${Rv}><h2>${t.rT}</h2>
   <div className="rate"><div className="big"><${Count} to=${3.6}/></div><div><div className="stars">★★★★☆</div><p style=${{margin:"6px 0 0",color:"var(--mute)"}}>${t.rS}</p></div></div>
