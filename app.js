@@ -16,6 +16,7 @@ const MENU=[
  ["orange","b","Jus d’orange","عصير البرتقال","Servi bien frais, avec sa tranche d’orange.","يُقدَّم بارداً مع شريحة برتقال."],
  ["diabolo","b","Diabolo","ديابولو","Citron, menthe et glaçons, pour une pause fraîcheur.","ليمون ونعناع وثلج لاستراحة منعشة."]
 ];
+const HS=["front","pancake","trio","orange"];
 const GAL=["front","trays","pancake","fruits","orange","diabolo","lotus","pista"];
 const PHONE="0552564675",PHONE_FMT="0552 56 46 75";
 const EVENTS=[
@@ -75,14 +76,14 @@ function Nav({t,active,sc,hide,open,setOpen,toggle}){
   </div></div></header>
   <div className=${"ov"+(open?" on":"")} aria-hidden=${!open}>${NAV.map(([id,k],i)=>html`<a key=${id} href=${"#"+id} tabIndex=${open?0:-1} className=${active===id?"on":""} style=${{transitionDelay:(open?80+i*60:0)+"ms"}} onClick=${()=>setOpen(false)}>${t[k]}</a>`)}</div>`}
 function Hero({t}){
- return html`<div className="hero" id="top"><div className="bg" style=${HERO}></div><div className="beams"></div>
+ return html`<div className="hero" id="top"><div className="bg">${HS.map(k=>html`<i key=${k} style=${{backgroundImage:"url("+URL_[k]+")"}}></i>`)}</div><div className="beams"></div>
   <div className="wrap">
    <div className="badge"><i className="dot"></i>${t.open}</div>
    <h1><span><b>${t.h1a}</b></span><span><b>${t.h1b}</b></span></h1>
    <p className="sub">${t.sub}</p>
    <div className="btns"><a className="btn p" href="#menu">${t.c1}</a><a className="btn s" href=${MAPS} target="_blank" rel="noopener">${t.go}</a></div>
    <div className="stats"><div className="stat"><b>3.6 ★</b><span>75 ${t.s1}</span></div><div className="stat"><b>24/7</b><span>${t.s2}</span></div><div className="stat"><b>Draâ El Mizan</b><span>${t.s3}</span></div></div>
-  </div></div>`}
+  </div><a className="cue" href="#menu" aria-label="Scroll"><span></span></a></div>`}
 function Menu({t,L}){
  const[cat,setCat]=useState("all"),rail=useRef(),i=L==="ar"?3:2;
  const list=MENU.filter(m=>cat==="all"||m[1]===cat);
@@ -122,6 +123,14 @@ function Reserve({t,L}){
  return html`<section id="reservation"><div className="wrap"><${Rv}><h2>${t.resT}</h2><p className="lead">${t.resP}</p>
   <div className="evs">${EVENTS.map(e=>html`<article className="ev" key=${e[0]}><img src=${URL_[e[0]]} alt="" loading="lazy"/><div><h3>${e[i]}</h3><p>${e[i+2]}</p><a className="btn p sm" href=${"tel:"+PHONE}>${t.n5}</a></div></article>`)}</div>
   <div className="note"><span>${t.resN}</span><a className="btn s sm" href=${"tel:"+PHONE} dir="ltr">${PHONE_FMT}</a></div><//></div></section>`}
+function Cursor(){const r=useRef();
+ useGsap(()=>{if(!matchMedia("(hover:hover) and (pointer:fine)").matches||RM())return;
+  const x=gsap.quickTo(r.current,"x",{duration:.35,ease:"power3"}),y=gsap.quickTo(r.current,"y",{duration:.35,ease:"power3"});
+  const mv=e=>{x(e.clientX);y(e.clientY);r.current.classList.add("on");r.current.classList.toggle("hv",!!(e.target.closest&&e.target.closest("a,button,.gal img,.item,.ev")))};
+  const lv=()=>r.current.classList.remove("on");
+  addEventListener("pointermove",mv);document.addEventListener("mouseleave",lv);
+  return()=>{removeEventListener("pointermove",mv);document.removeEventListener("mouseleave",lv)}},[]);
+ return html`<div className="cur" ref=${r} aria-hidden="true"></div>`}
 function App(){
  const[L,setL]=useState(()=>{try{const s=localStorage.getItem("sq-lang");if(s==="ar"||s==="fr")return s}catch(e){}return(navigator.language||"").startsWith("ar")?"ar":"fr"}),[open,setOpen]=useState(false),[active,setActive]=useState("top"),[sc,setSc]=useState(false),[tp,setTp]=useState(false),[hide,setHide]=useState(false),t=T[L];
  useEffect(()=>{document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";try{localStorage.setItem("sq-lang",L)}catch(e){}const id=setTimeout(()=>ScrollTrigger.refresh(),150);return()=>clearTimeout(id)},[L]);
@@ -138,13 +147,34 @@ function App(){
    ScrollTrigger.batch(".gal img,.ev",{start:"clamp(top 92%)",once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,stagger:.1,duration:.9,ease:"power3.out"})});
    const tw=gsap.to(".mq div",{xPercent:-50,ease:"none",duration:34,repeat:-1});
    ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const v=Math.min(Math.abs(s.getVelocity())/500,5);gsap.to(tw,{timeScale:1+v,duration:.25,overwrite:true});gsap.to(tw,{timeScale:1,duration:1,delay:.25})}});
+   const sl=gsap.utils.toArray(".hero .bg i");
+   if(sl.length>1){gsap.set(sl,{opacity:0,scale:1.12});gsap.set(sl[0],{opacity:1});
+    const kb=el=>gsap.fromTo(el,{scale:1.12},{scale:1,duration:9,ease:"none"});kb(sl[0]);let n=0;
+    const call=gsap.delayedCall(6,()=>{const a=sl[n];n=(n+1)%sl.length;const b=sl[n];gsap.set(b,{zIndex:2});kb(b);
+     gsap.to(b,{opacity:1,duration:1.4,ease:"power2.inOut",onComplete:()=>{gsap.set(a,{opacity:0,zIndex:1});gsap.set(b,{zIndex:1})}});call.restart(true)})}
+   gsap.utils.toArray("h2").forEach(h=>gsap.fromTo(h,{clipPath:"inset(0 0 100% 0)",yPercent:25},{clipPath:"inset(0 0 0% 0)",yPercent:0,duration:1,ease:"power3.out",clearProps:"clipPath,transform",scrollTrigger:{trigger:h,start:"clamp(top 88%)",once:true}}));
   });
   const rf=()=>ScrollTrigger.refresh();addEventListener("load",rf);let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(rf,200)});ro.observe(document.body);
   return()=>{mm.revert();ro.disconnect();removeEventListener("load",rf)}
  },[]);
+useGsap(()=>{const rdy=()=>document.body.classList.add("ready");const fs=setTimeout(rdy,3000);
+  if(RM()){rdy();gsap.set(".curtain",{display:"none"});return()=>clearTimeout(fs)}
+  gsap.timeline().fromTo(".curtain img",{scale:.85,opacity:0},{scale:1,opacity:1,duration:.7,ease:"power2.out"}).to(".curtain",{yPercent:-100,duration:.9,ease:"power4.inOut",delay:.25,onStart:rdy}).set(".curtain",{display:"none"});
+  return()=>clearTimeout(fs)},[]);
+ useGsap(()=>{if(!matchMedia("(hover:hover) and (pointer:fine)").matches||RM())return;
+  const S=".btn,.item,.ev,.cc,.stat";
+  const mv=e=>{const t=e.target.closest&&e.target.closest(S);if(!t)return;const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+   t.style.setProperty("--mx",px*100+"%");t.style.setProperty("--my",py*100+"%");
+   if(t.matches(".item,.ev"))t.style.transform="perspective(800px) rotateY("+(px-.5)*7+"deg) rotateX("+(-(py-.5)*7)+"deg) translateY(-4px)";
+   if(t.matches(".btn"))gsap.to(t,{x:(px-.5)*10,y:(py-.5)*8,duration:.3,overwrite:"auto"})};
+  const lv=e=>{const t=e.target.closest&&e.target.closest(".btn,.item,.ev");if(!t||t.contains(e.relatedTarget))return;
+   if(t.matches(".btn"))gsap.to(t,{x:0,y:0,duration:.6,ease:"elastic.out(1,.5)"});else t.style.transform=""};
+  document.addEventListener("pointermove",mv);document.addEventListener("mouseout",lv);
+  return()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("mouseout",lv)}},[]);
  const w=MENU.map(m=>m[L==="ar"?3:2]),mq=w.concat(w,w,w);
  const soc=[["https://www.instagram.com/zirl.ex?avpt=MXkwcnR6aGZtcWkxcg==","ig","Instagram zirlex"],["https://x.com/Zirlexxx","x","X zirlex"],["https://www.facebook.com/share/1CukK26ADf/","fb","Facebook zirlex"]];
- return html`<a className="skip" href="#menu">${L==="ar"?"تخطّي إلى المحتوى":"Aller au contenu"}</a>
+ return html`<div className="curtain" aria-hidden="true"><img src=${URL_.logo} alt=""/></div>
+ <a className="skip" href="#menu">${L==="ar"?"تخطّي إلى المحتوى":"Aller au contenu"}</a>
  <${Nav} t=${t} active=${active} sc=${sc} hide=${hide} open=${open} setOpen=${setOpen} toggle=${()=>setL(L==="fr"?"ar":"fr")}/>
  <main><${Hero} t=${t}/>
  <div className="mq" aria-hidden="true"><div>${mq.map((x,i)=>html`<span key=${i}>${x}</span>`)}</div></div>
@@ -162,5 +192,6 @@ function App(){
   <div className="by" style=${{letterSpacing:0}}>© 2026 Square Coffee · Draâ El Mizan · ${t.rights}</div>
   <div className="by">by zirlex</div><div className="soc">${soc.map(([h,n,a])=>html`<a key=${n} href=${h} target="_blank" rel="noopener" aria-label=${a}><${Ico} n=${n}/></a>`)}</div></div></footer>
  <nav className="dock" aria-label="Actions rapides"><a href=${"tel:"+PHONE}><${Ico} n="phone"/>${t.call}</a><a className="p" href="#reservation"><${Ico} n="clock"/>${t.n5}</a><a href=${MAPS} target="_blank" rel="noopener"><${Ico} n="pin"/>${t.go}</a></nav>
+ <${Cursor}/>
  <button className=${"top"+(tp?" on":"")} type="button" aria-label="Top" onClick=${()=>scrollTo({top:0,behavior:"smooth"})}><${Ico} n="up" stroke=${1}/></button>`}
 ReactDOM.createRoot(document.getElementById("root")).render(html`<${EB}><${App}/><//>`);
