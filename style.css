@@ -240,3 +240,239 @@ main>section.feat::before{background:var(--bg2)}
 .cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--amber);border-radius:50%;pointer-events:none;z-index:300;opacity:0;transition:opacity .25s,width .25s,height .25s,margin .25s,background .25s}
 .cur.on{opacity:.85}
 .cur.hv{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(240,169,74,.12)}
+/* =====================================
+   SQUARE COFFEE — CINEMATIC EXPERIENCE
+===================================== */
+
+.coffee-scene {
+  position: relative;
+  height: 280vh;
+  background: #0c0e11;
+  border-top: 1px solid var(--line);
+}
+
+.coffee-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(130,72,28,.23),
+      transparent 48%
+    ),
+    #0c0e11;
+}
+
+.coffee-stage::before,
+.coffee-stage::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(240,169,74,.13);
+  border-radius: 50%;
+  width: min(75vw,650px);
+  aspect-ratio: 1;
+  z-index: -1;
+}
+
+.coffee-stage::after {
+  width: min(95vw,850px);
+  border-style: dashed;
+  opacity: .45;
+}
+
+.coffee-copy {
+  position: absolute;
+  top: 12%;
+  left: 20px;
+  right: 20px;
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+}
+
+.coffee-copy h2 {
+  font-size: clamp(36px,7vw,76px);
+  color: var(--text);
+  margin: 0;
+}
+
+.coffee-copy p {
+  color: var(--mute);
+  margin: 12px auto;
+  max-width: 460px;
+}
+
+.coffee-copy .coffee-outro {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+}
+
+.cup-world {
+  position: relative;
+  width: min(65vw,360px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  margin-top: 70px;
+}
+
+.cup-shadow {
+  position: absolute;
+  bottom: 13%;
+  width: 65%;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.65);
+  filter: blur(16px);
+}
+
+.cup-handle {
+  position: absolute;
+  width: 35%;
+  height: 37%;
+  right: 4%;
+  top: 32%;
+  border: 18px solid #c7b9a2;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 5px 5px 15px rgba(0,0,0,.4);
+  transform: rotate(-8deg);
+  z-index: 2;
+}
+
+.cup-body {
+  position: absolute;
+  width: 55%;
+  height: 47%;
+  top: 29%;
+  border-radius: 10px 10px 48px 48px;
+  background: linear-gradient(
+    105deg,
+    #a99a82,
+    #f0e4d0 42%,
+    #9c8b74
+  );
+  clip-path: polygon(0 0,100% 0,84% 100%,16% 100%);
+  box-shadow: inset -15px 0 25px rgba(0,0,0,.18);
+  z-index: 3;
+}
+
+.cup-rim {
+  position: absolute;
+  width: 57%;
+  height: 25px;
+  top: 27%;
+  border-radius: 50%;
+  background: linear-gradient(#f5ead9,#a99a82);
+  z-index: 5;
+}
+
+.cup-coffee {
+  position: absolute;
+  width: 49%;
+  height: 16px;
+  top: 28%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,#b66a30,#44200e 75%);
+  z-index: 6;
+}
+
+.coffee-bean {
+  position: absolute;
+  width: 32px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(120deg,#a45b2b,#3b1b0e);
+  box-shadow: inset 0 0 0 2px rgba(255,190,110,.15);
+}
+
+.coffee-bean::after {
+  content: "";
+  position: absolute;
+  height: 15px;
+  width: 2px;
+  background: rgba(20,8,3,.65);
+  left: 50%;
+  top: 2px;
+  transform: rotate(18deg);
+}
+
+.bean-1 {top: 17%;left: 13%}
+.bean-2 {top: 30%;right: 8%}
+.bean-3 {bottom: 20%;left: 18%}
+.bean-4 {bottom: 18%;right: 15%}
+
+.coffee-drop {
+  position: absolute;
+  width: 17px;
+  height: 26px;
+  border-radius: 80% 10% 65% 65%;
+  background: linear-gradient(130deg,#d18a45,#54220d);
+  transform: rotate(35deg);
+}
+
+.drop-1 {top: 17%;right: 22%}
+.drop-2 {bottom: 27%;left: 8%;width: 12px;height: 19px}
+.drop-3 {top: 47%;left: 8%;width: 10px;height: 15px}
+
+.coffee-hint {
+  position: absolute;
+  bottom: 7%;
+  color: var(--mute);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+@media(max-width:600px) {
+  .coffee-scene {
+    height: 240vh;
+  }
+
+  .coffee-stage {
+    min-height: 500px;
+  }
+
+  .cup-world {
+    width: min(88vw,340px);
+    margin-top: 80px;
+  }
+
+  .coffee-copy {
+    top: 13%;
+  }
+
+  .coffee-copy h2 {
+    font-size: 40px;
+  }
+
+  .coffee-hint {
+    bottom: 10%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .coffee-scene {
+    height: auto;
+    min-height: 650px;
+  }
+
+  .coffee-stage {
+    position: relative;
+  }
+
+  .coffee-copy .coffee-outro {
+    display: none;
+  }
+}
