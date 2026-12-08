@@ -1,5 +1,5 @@
 
-const {useState,useEffect,useRef} = React;
+const { useState, useEffect, useRef } = React;
 const html = htm.bind(React.createElement);
 
 if (window.gsap && window.ScrollTrigger) {
@@ -7,17 +7,17 @@ if (window.gsap && window.ScrollTrigger) {
 }
 
 const URLS = {
-  logo:"logo.png",
-  front:"front.jpg",
-  fraise:"fraise.jpg",
-  lotus:"lotus.jpg",
-  pista:"pista.jpg",
-  trio:"trio.jpg",
-  pancake:"pancake.jpg",
-  fruits:"fruits.jpg",
-  trays:"trays.jpg",
-  orange:"orange.jpg",
-  diabolo:"diabolo.jpg"
+  logo: "logo.png",
+  front: "front.jpg",
+  fraise: "fraise.jpg",
+  lotus: "lotus.jpg",
+  pista: "pista.jpg",
+  trio: "trio.jpg",
+  pancake: "pancake.jpg",
+  fruits: "fruits.jpg",
+  trays: "trays.jpg",
+  orange: "orange.jpg",
+  diabolo: "diabolo.jpg"
 };
 
 const MAPS = "https://maps.app.goo.gl/Z13DSxhkeiVGJ7Bq8";
@@ -26,129 +26,79 @@ const PHONE = "0552564675";
 const PHONE_FMT = "0552 56 46 75";
 
 const MENU = [
-  ["fraise","d","Cheesecake Fraise","تشيز كيك الفراولة","Mousse onctueuse et nappage fraise sur lit de biscuit.","موس ناعم بطبقة فراولة على قاعدة بسكويت."],
-  ["lotus","d","Cheesecake Lotus","تشيز كيك لوتس","Crème douce parfumée au biscuit Lotus.","كريمة ناعمة بنكهة بسكويت لوتس."],
-  ["pista","d","Cheesecake Pistache","تشيز كيك الفستق","Crème de pistache, éclats de pistaches entières.","كريمة الفستق مع حبات فستق كاملة.","400 DA"],
-  ["pancake","d","Pancakes","بان كيك","Chocolat, banane, fraise et biscuit sur pile moelleuse.","شوكولاتة وموز وفراولة وبسكويت فوق طبقات طرية."],
-  ["fruits","d","Assiette de fruits","طبق الفواكه","Pastèque, fraises, banane, orange et menthe fraîche.","بطيخ وفراولة وموز وبرتقال ونعناع طازج."],
-  ["orange","b","Jus d’orange","عصير البرتقال","Servi bien frais, avec sa tranche d’orange.","يُقدَّم بارداً مع شريحة برتقال."],
-  ["diabolo","b","Diabolo","ديابولو","Citron, menthe et glaçons, pour une pause fraîcheur.","ليمون ونعناع وثلج لاستراحة منعشة."]
+  ["fraise", "d", "Cheesecake Fraise", "تشيز كيك الفراولة", "Mousse onctueuse et nappage fraise sur lit de biscuit.", "موس ناعم بطبقة فراولة على قاعدة بسكويت."],
+  ["lotus", "d", "Cheesecake Lotus", "تشيز كيك لوتس", "Crème douce parfumée au biscuit Lotus.", "كريمة ناعمة بنكهة بسكويت لوتس."],
+  ["pista", "d", "Cheesecake Pistache", "تشيز كيك الفستق", "Crème de pistache et éclats de pistaches.", "كريمة الفستق مع حبات فستق مقرمشة.", "400 DA"],
+  ["pancake", "d", "Pancakes", "بان كيك", "Chocolat, banane, fraise et biscuit sur pile moelleuse.", "شوكولاتة وموز وفراولة وبسكويت فوق طبقات طرية."],
+  ["fruits", "d", "Assiette de fruits", "طبق الفواكه", "Pastèque, fraises, banane, orange et menthe fraîche.", "بطيخ وفراولة وموز وبرتقال ونعناع طازج."],
+  ["orange", "b", "Jus d’orange", "عصير البرتقال", "Servi bien frais, avec sa tranche d’orange.", "يُقدَّم بارداً مع شريحة برتقال."],
+  ["diabolo", "b", "Diabolo", "ديابولو", "Citron, menthe et glaçons, pour une pause fraîcheur.", "ليمون ونعناع وثلج لاستراحة منعشة."]
 ];
 
-const HERO_SLIDES = ["front","pancake","trio","orange"];
-const GALLERY = ["front","trays","pancake","fruits","orange","diabolo","lotus","pista"];
+const HERO_SLIDES = ["front", "pancake", "trio", "orange"];
+const GALLERY = ["front", "trays", "pancake", "fruits", "orange", "diabolo", "lotus", "pista"];
 
 const EVENTS = [
-  ["fraise","Rendez-vous romantique","موعد رومانسي","Tables d’angle intimes, dans un cadre calme, pour un moment à deux.","طاولات ركنية هادئة للحظات خاصة لشخصين."],
-  ["trays","Réunion de famille","تجمع عائلي","Jusqu’à 40 personnes dans notre espace, autour de desserts et de boissons.","حتى 40 شخصاً في فضائنا حول الحلويات والمشروبات."],
-  ["diabolo","Soirée entre amis","سهرة مع الأصدقاء","Retrouvez vos amis, nous sommes ouverts 24h/24.","التقِ بأصدقائك، نحن مفتوحون 24 ساعة."],
-  ["trio","Anniversaire","عيد ميلاد","Gâteaux personnalisés et desserts pour fêter votre anniversaire.","كعك مخصص وحلويات للاحتفال بعيد ميلادك."]
+  ["fraise", "Rendez-vous romantique", "موعد رومانسي", "Tables d’angle dans un cadre calme, pour un moment à deux.", "طاولات هادئة للحظات خاصة لشخصين."],
+  ["trays", "Réunion de famille", "تجمع عائلي", "Un espace convivial pour se retrouver en famille.", "فضاء مريح للقاء العائلة."],
+  ["diabolo", "Soirée entre amis", "سهرة مع الأصدقاء", "Retrouvez vos amis autour de desserts et boissons.", "التقِ بأصدقائك حول الحلويات والمشروبات."],
+  ["trio", "Anniversaire", "عيد ميلاد", "Des desserts pour célébrer votre journée spéciale.", "حلويات للاحتفال بيومك المميز."]
 ];
 
 const NAV = [
-  ["top","n0"],
-  ["menu","n1"],
-  ["galerie","n2"],
-  ["avis","n3"],
-  ["contact","n4"],
-  ["reservation","n5"]
+  ["top", "n0"],
+  ["menu", "n1"],
+  ["galerie", "n2"],
+  ["avis", "n3"],
+  ["contact", "n4"],
+  ["reservation", "n5"]
 ];
 
 const T = {
-  fr:{
-    n0:"Accueil",
-    n1:"Menu",
-    n2:"Galerie",
-    n3:"Avis",
-    n4:"Contact",
-    n5:"Réserver",
-    go:"Itinéraire",
-    lang:"العربية",
-    open:"Ouvert 24h/24, 7j/7",
-    h1a:"Square",
-    h1b:"Coffee",
+  fr: {
+    n0:"Accueil", n1:"Menu", n2:"Galerie", n3:"Avis", n4:"Contact", n5:"Réserver",
+    go:"Itinéraire", lang:"العربية", open:"Ouvert 24h/24, 7j/7",
+    h1a:"Square", h1b:"Coffee",
     sub:"Café, desserts et boissons fraîches à Draâ El Mizan. Un cadre soigné, entre amis ou en famille.",
-    c1:"Découvrir le menu",
-    s1:"avis Google",
-    s2:"Ouvert",
-    s3:"Tizi Ouzou",
-    menuT:"Au menu",
-    menuP:"Quelques-unes de nos créations. Faites glisser pour tout voir.",
-    all:"Tout",
-    des:"Desserts",
-    bev:"Boissons",
+    c1:"Découvrir le menu", s1:"avis Google", s2:"Ouvert", s3:"Tizi Ouzou",
+    menuT:"Au menu", menuP:"Quelques-unes de nos créations. Faites glisser pour tout voir.",
+    all:"Tout", des:"Desserts", bev:"Boissons",
     fT:"Trois cheesecakes, trois caractères",
     fP:"Fraise, lotus ou pistache : choisissez votre part, ou goûtez les trois.",
     k:["Milkshake","Crêpes","Cadre soigné","Personnel chaleureux","Propreté"],
-    gT:"En images",
-    gP:"Nos plats, nos boissons et notre façade éclairée.",
-    rT:"Ce que disent nos clients",
-    rS:"75 avis sur Google Maps",
-    rQ:"Mohamed Redha Taileb · 5/5 · Google Maps — « Le lieu est beau et convient aux familles et aux amis. »",
-    cT:"Nous trouver",
-    aL:"Adresse",
-    aV:"Draâ El Mizan, Tizi Ouzou (N25)",
-    hL:"Horaires",
-    hV:"Ouvert 24h/24, 7j/7",
-    iL:"Instagram",
-    c3:"Ouvrir dans Google Maps",
-    rights:"Tous droits réservés",
-    resT:"Réservez votre moment",
-    resP:"Une occasion à fêter ? Appelez-nous pour réserver votre table.",
+    gT:"En images", gP:"Nos plats, nos boissons et notre espace.",
+    rT:"Ce que disent nos clients", rS:"75 avis sur Google Maps",
+    rQ:"Mohamed Redha Taileb · 5/5 · Google Maps",
+    cT:"Nous trouver", aL:"Adresse", aV:"Draâ El Mizan, Tizi Ouzou (N25)",
+    hL:"Horaires", hV:"Ouvert 24h/24, 7j/7", iL:"Instagram",
+    c3:"Ouvrir dans Google Maps", rights:"Tous droits réservés",
+    resT:"Réservez votre moment", resP:"Une occasion à fêter ? Appelez-nous pour réserver votre table.",
     resN:"Précisez la date, l’heure et le nombre de personnes.",
-    pL:"Téléphone",
-    call:"Appeler",
-    rev:"Donner votre avis",
-    showMap:"Afficher la carte",
-    mapNote:"Charger Google Maps"
+    pL:"Téléphone", call:"Appeler", rev:"Donner votre avis",
+    showMap:"Afficher la carte", mapNote:"Charger Google Maps"
   },
 
-  ar:{
-    n0:"الرئيسية",
-    n1:"القائمة",
-    n2:"الصور",
-    n3:"الآراء",
-    n4:"اتصل بنا",
-    n5:"احجز",
-    go:"الاتجاهات",
-    lang:"Français",
-    open:"مفتوح 24 ساعة، 7 أيام في الأسبوع",
-    h1a:"سكوير",
-    h1b:"كوفي",
+  ar: {
+    n0:"الرئيسية", n1:"القائمة", n2:"الصور", n3:"الآراء", n4:"اتصل بنا", n5:"احجز",
+    go:"الاتجاهات", lang:"Français", open:"مفتوح 24 ساعة، 7 أيام في الأسبوع",
+    h1a:"سكوير", h1b:"كوفي",
     sub:"قهوة وحلويات ومشروبات منعشة في ذراع الميزان. أجواء راقية للأصدقاء والعائلة.",
-    c1:"اكتشف القائمة",
-    s1:"تقييم على جوجل",
-    s2:"مفتوح",
-    s3:"تيزي وزو",
-    menuT:"القائمة",
-    menuP:"بعض من إبداعاتنا. اسحب لترى المزيد.",
-    all:"الكل",
-    des:"حلويات",
-    bev:"مشروبات",
+    c1:"اكتشف القائمة", s1:"تقييم على جوجل", s2:"مفتوح", s3:"تيزي وزو",
+    menuT:"القائمة", menuP:"بعض من إبداعاتنا. اسحب لترى المزيد.",
+    all:"الكل", des:"حلويات", bev:"مشروبات",
     fT:"ثلاث تشيز كيك، ثلاث نكهات",
     fP:"فراولة أو لوتس أو فستق: اختر قطعتك، أو جرّب الثلاث.",
     k:["ميلك شيك","كريب","مكان أنيق","طاقم لطيف","نظافة"],
-    gT:"صور المكان",
-    gP:"أطباقنا ومشروباتنا وواجهتنا المضيئة.",
-    rT:"آراء زبائننا",
-    rS:"75 تقييماً على خرائط جوجل",
+    gT:"صور المكان", gP:"أطباقنا ومشروباتنا وفضاؤنا.",
+    rT:"آراء زبائننا", rS:"75 تقييماً على خرائط جوجل",
     rQ:"Mohamed Redha Taileb · 5/5 · خرائط جوجل",
-    cT:"موقعنا",
-    aL:"العنوان",
-    aV:"ذراع الميزان، تيزي وزو (الطريق الوطني 25)",
-    hL:"أوقات العمل",
-    hV:"مفتوح 24 ساعة، 7 أيام في الأسبوع",
-    iL:"إنستغرام",
-    c3:"افتح في خرائط جوجل",
-    rights:"جميع الحقوق محفوظة",
-    resT:"احجز لحظتك",
-    resP:"مناسبة تريد الاحتفال بها؟ اتصل بنا لحجز طاولتك.",
+    cT:"موقعنا", aL:"العنوان", aV:"ذراع الميزان، تيزي وزو (الطريق الوطني 25)",
+    hL:"أوقات العمل", hV:"مفتوح 24 ساعة، 7 أيام في الأسبوع", iL:"إنستغرام",
+    c3:"افتح في خرائط جوجل", rights:"جميع الحقوق محفوظة",
+    resT:"احجز لحظتك", resP:"مناسبة تريد الاحتفال بها؟ اتصل بنا لحجز طاولتك.",
     resN:"حدّد التاريخ والوقت وعدد الأشخاص.",
-    pL:"الهاتف",
-    call:"اتصل",
-    rev:"أضف تقييمك",
-    showMap:"عرض الخريطة",
-    mapNote:"تحميل خرائط جوجل"
+    pL:"الهاتف", call:"اتصل",
+    rev:"أضف تقييمك", showMap:"عرض الخريطة", mapNote:"تحميل خرائط جوجل"
   }
 };
 
@@ -161,36 +111,32 @@ const PATHS = {
   up:"M12 19V5M5 12l7-7 7 7"
 };
 
-function Icon({name,stroke=false}) {
+function Icon({name, stroke=false}) {
   return html`
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill=${stroke?"none":"currentColor"}
-      stroke=${stroke?"currentColor":"none"}
+    <svg viewBox="0 0 24 24" aria-hidden="true"
+      fill=${stroke ? "none" : "currentColor"}
+      stroke=${stroke ? "currentColor" : "none"}
       strokeWidth="2.2"
       strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d=${PATHS[name]||PATHS.arrow}/>
+      strokeLinejoin="round">
+      <path d=${PATHS[name] || PATHS.arrow}/>
     </svg>
   `;
 }
 
-function Reveal({children,className=""}) {
+function Reveal({children, className=""}) {
   const ref = useRef(null);
 
-  useEffect(()=>{
-    if(!ref.current) return;
+  useEffect(() => {
+    if (!ref.current) return;
 
-    if(
+    if (
       window.gsap &&
       window.ScrollTrigger &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ){
-      gsap.fromTo(
-        ref.current,
-        {opacity:0,y:35},
+    ) {
+      gsap.fromTo(ref.current,
+        {opacity:0, y:35},
         {
           opacity:1,
           y:0,
@@ -206,7 +152,7 @@ function Reveal({children,className=""}) {
     } else {
       ref.current.classList.add("in");
     }
-  },[]);
+  }, []);
 
   return html`
     <div ref=${ref} className=${"rv "+className}>
@@ -215,9 +161,9 @@ function Reveal({children,className=""}) {
   `;
 }
 
-function Navigation({t,L,setL,open,setOpen,active,sc,hide}) {
+function Navigation({t,L,setL,open,setOpen,active,sc}) {
   return html`
-    <header className=${"nav"+(sc?" s":"")+(hide&&!open?" h":"")}>
+    <header className=${"nav"+(sc?" s":"")}>
       <div className="wrap in">
         <a className="logo" href="#top" onClick=${()=>setOpen(false)}>
           <img src=${URLS.logo} alt=""/>
@@ -243,10 +189,9 @@ function Navigation({t,L,setL,open,setOpen,active,sc,hide}) {
 
           <button
             className=${"burger"+(open?" on":"")}
-            aria-label="Open menu"
+            aria-label="Menu"
             aria-expanded=${open}
-            onClick=${()=>setOpen(!open)}
-          >
+            onClick=${()=>setOpen(!open)}>
             <i></i><i></i>
           </button>
         </div>
@@ -254,11 +199,7 @@ function Navigation({t,L,setL,open,setOpen,active,sc,hide}) {
 
       <div className=${"ov"+(open?" on":"")}>
         ${NAV.map(([id,key])=>html`
-          <a
-            className=${active===id?"on":""}
-            href=${"#"+id}
-            onClick=${()=>setOpen(false)}
-          >
+          <a href=${"#"+id} onClick=${()=>setOpen(false)}>
             ${t[key]}
           </a>
         `)}
@@ -278,7 +219,7 @@ function Hero({t}) {
 
       <div className="beams"></div>
 
-      <div className="wrap">
+      <div className="wrap hero-content">
         <div className="badge">
           <span className="dot"></span>
           ${t.open}
@@ -319,23 +260,102 @@ function Hero({t}) {
   `;
 }
 
+/*
+  SCROLL CONTROLLED VIDEO
+  الفيديو لا يعمل تلقائياً.
+  موضع السكرول هو الذي يتحكم في currentTime.
+  النزول = تقدم الفيديو.
+  الصعود = رجوع الفيديو.
+*/
+
 function VideoScene({L}) {
+  const sectionRef = useRef(null);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const section = sectionRef.current;
+
+    if (!video || !section) return;
+
+    let frame = 0;
+    let duration = 0;
+    let lastTime = -1;
+
+    const update = () => {
+      if (!duration || !Number.isFinite(duration)) return;
+
+      const rect = section.getBoundingClientRect();
+      const travel = section.offsetHeight - window.innerHeight;
+
+      const progress = Math.min(
+        1,
+        Math.max(0, -rect.top / Math.max(travel, 1))
+      );
+
+      const target = progress * duration;
+
+      if (Math.abs(target - lastTime) > 0.035) {
+        lastTime = target;
+
+        try {
+          video.currentTime = target;
+        } catch (error) {
+          // The browser may not be ready to seek yet.
+        }
+      }
+    };
+
+    const requestUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+
+    const onMetadata = () => {
+      duration = video.duration;
+      requestUpdate();
+    };
+
+    video.addEventListener("loadedmetadata", onMetadata);
+    video.addEventListener("durationchange", onMetadata);
+
+    window.addEventListener("scroll", requestUpdate, {passive:true});
+    window.addEventListener("resize", requestUpdate);
+
+    if (video.readyState >= 1) {
+      onMetadata();
+    }
+
+    return () => {
+      cancelAnimationFrame(frame);
+
+      video.removeEventListener("loadedmetadata", onMetadata);
+      video.removeEventListener("durationchange", onMetadata);
+
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
+  }, []);
+
   return html`
     <section
       className="video-scene"
-      aria-label=${L==="ar"?"مشهد القهوة":"Coffee experience"}
-    >
+      ref=${sectionRef}
+      aria-label=${L==="ar" ? "فيديو يتحرك مع التمرير" : "Scroll-controlled video"}>
+
       <div className="video-frame">
         <video
+          ref=${videoRef}
           className="coffee-video"
-          autoPlay
           muted
-          loop
           playsInline
-          preload="metadata"
-        >
+          preload="auto"
+          poster="front.jpg">
+
           <source src="coffee-scene.mp4" type="video/mp4"/>
         </video>
+
+        <div className="video-overlay"></div>
       </div>
     </section>
   `;
@@ -345,8 +365,10 @@ function MenuSection({t,L}) {
   const [cat,setCat] = useState("all");
   const rail = useRef(null);
 
-  const langIndex = L==="ar"?3:2;
   const items = MENU.filter(m=>cat==="all"||m[1]===cat);
+
+  const titleIndex = L==="ar" ? 3 : 2;
+  const descIndex = L==="ar" ? 5 : 4;
 
   const scroll = d => {
     rail.current?.scrollBy({
@@ -358,6 +380,7 @@ function MenuSection({t,L}) {
   return html`
     <section id="menu">
       <div className="wrap">
+
         <${Reveal}>
           <div className="bar2">
             <div>
@@ -366,12 +389,11 @@ function MenuSection({t,L}) {
             </div>
 
             <div className="tabs">
-              ${[["all",t.all],["d",t.des],["b",t.bev]].map(([k,label])=>html`
+              ${[["all",t.all],["d",t.des],["b",t.bev]].map(([k,v])=>html`
                 <button
                   className=${"tab"+(cat===k?" on":"")}
-                  onClick=${()=>setCat(k)}
-                >
-                  ${label}
+                  onClick=${()=>setCat(k)}>
+                  ${v}
                 </button>
               `)}
             </div>
@@ -382,6 +404,7 @@ function MenuSection({t,L}) {
           <button aria-label="Previous" onClick=${()=>scroll(-1)}>
             <${Icon} name="arrow" stroke=${true}/>
           </button>
+
           <button aria-label="Next" onClick=${()=>scroll(1)}>
             <${Icon} name="arrow" stroke=${true}/>
           </button>
@@ -391,59 +414,57 @@ function MenuSection({t,L}) {
           ${items.map(m=>html`
             <article className="item">
               <div className="ph">
-                <img
-                  src=${URLS[m[0]]}
-                  alt=${m[langIndex]}
-                  loading="lazy"
-                />
+                <img src=${URLS[m[0]]} alt=${m[titleIndex]} loading="lazy"/>
               </div>
 
               <div className="t">
                 <div className="hd">
-                  <h3>${m[langIndex]}</h3>
-                  ${m[6]?html`<span className="pr">${m[6]}</span>`:""}
+                  <h3>${m[titleIndex]}</h3>
+                  ${m[6] ? html`<span className="pr">${m[6]}</span>` : ""}
                 </div>
-                <p>${m[langIndex+2]}</p>
+
+                <p>${m[descIndex]}</p>
               </div>
             </article>
           `)}
         </div>
+
       </div>
     </section>
   `;
 }
 
 function Feature({t,L}) {
-  const title = L==="ar"
-    ?"تشيز كيك الفراولة والفستق واللوتس"
-    :"Strawberry, pistachio & lotus cheesecakes";
-
   return html`
     <section className="feat">
       <div className="wrap two">
+
         <div className="pic">
-          <img src="trio.jpg" alt=${title} loading="lazy"/>
+          <img src="trio.jpg" alt="Cheesecakes" loading="lazy"/>
         </div>
 
         <${Reveal}>
           <h2>${t.fT}</h2>
           <p className="lead">${t.fP}</p>
+
           <div className="chips">
             ${t.k.map(x=>html`<span>${x}</span>`)}
           </div>
         </${Reveal}>
+
       </div>
     </section>
   `;
 }
 
 function Reservation({t,L}) {
-  const idx = L==="ar"?2:1;
-  const desc = L==="ar"?4:3;
+  const titleIndex = L==="ar" ? 2 : 1;
+  const descIndex = L==="ar" ? 4 : 3;
 
   return html`
     <section id="reservation">
       <div className="wrap">
+
         <${Reveal}>
           <h2>${t.resT}</h2>
           <p className="lead">${t.resP}</p>
@@ -455,8 +476,9 @@ function Reservation({t,L}) {
               <img src=${URLS[e[0]]} alt="" loading="lazy"/>
 
               <div>
-                <h3>${e[idx]}</h3>
-                <p>${e[desc]}</p>
+                <h3>${e[titleIndex]}</h3>
+                <p>${e[descIndex]}</p>
+
                 <a className="btn sm s" href=${"tel:"+PHONE}>
                   ${t.n5}
                 </a>
@@ -471,6 +493,7 @@ function Reservation({t,L}) {
             ${t.call} · ${PHONE_FMT}
           </a>
         </div>
+
       </div>
     </section>
   `;
@@ -482,18 +505,19 @@ function Gallery({t}) {
   useEffect(()=>{
     if(selected<0) return;
 
-    document.body.classList.add("lock");
-
-    const key = e => {
+    const key=e=>{
       if(e.key==="Escape") setSelected(-1);
+
       if(e.key==="ArrowRight") {
         setSelected(x=>(x+1)%GALLERY.length);
       }
+
       if(e.key==="ArrowLeft") {
         setSelected(x=>(x+GALLERY.length-1)%GALLERY.length);
       }
     };
 
+    document.body.classList.add("lock");
     window.addEventListener("keydown",key);
 
     return()=>{
@@ -505,6 +529,7 @@ function Gallery({t}) {
   return html`
     <section id="galerie">
       <div className="wrap">
+
         <${Reveal}>
           <h2>${t.gT}</h2>
           <p className="lead">${t.gP}</p>
@@ -521,7 +546,7 @@ function Gallery({t}) {
           `)}
         </div>
 
-        ${selected>=0?html`
+        ${selected>=0 ? html`
           <div className="lb" onClick=${()=>setSelected(-1)}>
             <img
               src=${URLS[GALLERY[selected]]}
@@ -529,37 +554,22 @@ function Gallery({t}) {
               onClick=${e=>e.stopPropagation()}
             />
 
-            <button
-              className="x"
-              aria-label="Close"
-              onClick=${()=>setSelected(-1)}
-            >
-              ×
-            </button>
+            <button className="x" aria-label="Close" onClick=${()=>setSelected(-1)}>×</button>
 
-            <button
-              className="pv"
-              aria-label="Previous"
+            <button className="pv" aria-label="Previous"
               onClick=${e=>{
                 e.stopPropagation();
                 setSelected((selected+GALLERY.length-1)%GALLERY.length);
-              }}
-            >
-              ‹
-            </button>
+              }}>‹</button>
 
-            <button
-              className="nx"
-              aria-label="Next"
+            <button className="nx" aria-label="Next"
               onClick=${e=>{
                 e.stopPropagation();
                 setSelected((selected+1)%GALLERY.length);
-              }}
-            >
-              ›
-            </button>
+              }}>›</button>
           </div>
-        `:""}
+        ` : ""}
+
       </div>
     </section>
   `;
@@ -569,11 +579,13 @@ function Reviews({t}) {
   return html`
     <section id="avis">
       <div className="wrap">
+
         <${Reveal}>
           <h2>${t.rT}</h2>
 
           <div className="rate">
             <div className="big">3.6</div>
+
             <div>
               <div className="stars">★★★★☆</div>
               <p>${t.rS}</p>
@@ -592,6 +604,7 @@ function Reviews({t}) {
             </a>
           </p>
         </${Reveal}>
+
       </div>
     </section>
   `;
@@ -602,14 +615,14 @@ function MapEmbed({t}) {
 
   return html`
     <div className="map">
-      ${show?html`
+      ${show ? html`
         <iframe
           title="Square Coffee map"
           loading="lazy"
           src="https://www.google.com/maps?q=Draa+El+Mizan+Tizi+Ouzou&output=embed"
-          referrerPolicy="no-referrer-when-downgrade"
-        ></iframe>
-      `:html`
+          referrerPolicy="no-referrer-when-downgrade">
+        </iframe>
+      ` : html`
         <button className="mapph" onClick=${()=>setShow(true)}>
           <${Icon} name="pin"/>
           ${t.showMap}
@@ -624,11 +637,13 @@ function Contact({t}) {
   return html`
     <section id="contact">
       <div className="wrap two">
+
         <div>
           <${Reveal}>
             <h2>${t.cT}</h2>
 
             <div className="cards">
+
               <div className="cc">
                 <${Icon} name="pin"/>
                 <div>
@@ -661,12 +676,7 @@ function Contact({t}) {
                 </div>
               </a>
 
-              <a
-                className="cc"
-                href="https://www.tiktok.com/@square.coffee7"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a className="cc" href="https://www.tiktok.com/@square.coffee7" target="_blank" rel="noreferrer">
                 <${Icon} name="arrow"/>
                 <div>
                   <small>TikTok</small>
@@ -681,6 +691,7 @@ function Contact({t}) {
                   <b>@squar_coffee</b>
                 </div>
               </a>
+
             </div>
           </${Reveal}>
         </div>
@@ -690,6 +701,7 @@ function Contact({t}) {
             <div>
               <img src=${URLS.logo} alt="Square Coffee"/>
               <h3>Square Coffee</h3>
+
               <a className="btn p" href=${MAPS} target="_blank" rel="noreferrer">
                 ${t.c3}
               </a>
@@ -698,6 +710,7 @@ function Contact({t}) {
 
           <${MapEmbed} t=${t}/>
         </div>
+
       </div>
     </section>
   `;
@@ -706,24 +719,23 @@ function Contact({t}) {
 function App() {
   const [L,setL] = useState(()=>{
     try {
-      const saved = localStorage.getItem("sq-lang");
-      if(saved==="ar"||saved==="fr") return saved;
+      const v=localStorage.getItem("sq-lang");
+      if(v==="ar"||v==="fr") return v;
     } catch(e) {}
 
-    return (navigator.language||"").startsWith("ar")?"ar":"fr";
+    return (navigator.language||"").startsWith("ar") ? "ar" : "fr";
   });
 
   const [open,setOpen] = useState(false);
   const [active,setActive] = useState("top");
   const [sc,setSc] = useState(false);
-  const [hide,setHide] = useState(false);
   const [top,setTop] = useState(false);
 
-  const t = T[L];
+  const t=T[L];
 
   useEffect(()=>{
-    document.documentElement.lang = L;
-    document.documentElement.dir = L==="ar"?"rtl":"ltr";
+    document.documentElement.lang=L;
+    document.documentElement.dir=L==="ar"?"rtl":"ltr";
 
     try {
       localStorage.setItem("sq-lang",L);
@@ -733,7 +745,7 @@ function App() {
   useEffect(()=>{
     document.body.classList.toggle("lock",open);
 
-    const key = e => {
+    const key=e=>{
       if(e.key==="Escape") setOpen(false);
     };
 
@@ -743,26 +755,25 @@ function App() {
   },[open]);
 
   useEffect(()=>{
-    const onScroll = ()=>{
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight-window.innerHeight;
+    const onScroll=()=>{
+      const y=window.scrollY;
+      const max=document.documentElement.scrollHeight-window.innerHeight;
 
       document.documentElement.style.setProperty(
         "--p",
-        max>0?String(y/max):"0"
+        max>0 ? String(y/max) : "0"
       );
 
       setSc(y>40);
       setTop(y>700);
-      setHide(y>420);
 
-      let current = "top";
+      let current="top";
 
       NAV.forEach(([id])=>{
-        const el = document.getElementById(id);
+        const el=document.getElementById(id);
 
         if(el && el.getBoundingClientRect().top<window.innerHeight*.55) {
-          current = id;
+          current=id;
         }
       });
 
@@ -783,7 +794,7 @@ function App() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) return;
 
-    const ctx = gsap.context(()=>{
+    const ctx=gsap.context(()=>{
       gsap.fromTo(
         ".hero .bg",
         {scale:1.05,y:0},
@@ -800,7 +811,7 @@ function App() {
         }
       );
 
-      gsap.to(".hero .wrap",{
+      gsap.to(".hero .hero-content",{
         yPercent:-10,
         opacity:.18,
         ease:"none",
@@ -812,49 +823,39 @@ function App() {
         }
       });
 
-      const slides = gsap.utils.toArray(".hero .bg i");
+      const slides=gsap.utils.toArray(".hero .bg i");
 
       if(slides.length>1) {
         gsap.set(slides,{opacity:0});
         gsap.set(slides[0],{opacity:1});
 
-        let index = 0;
+        let index=0;
 
-        const timer = gsap.delayedCall(6,function change(){
-          const previous = slides[index];
+        const swap=()=>{
+          const prev=slides[index];
+          index=(index+1)%slides.length;
 
-          index = (index+1)%slides.length;
+          gsap.to(slides[index],{opacity:1,duration:1.3});
+          gsap.to(prev,{opacity:0,duration:1.3});
+        };
 
-          const next = slides[index];
+        const timer=window.setInterval(swap,6000);
 
-          gsap.to(next,{opacity:1,duration:1.3});
-          gsap.to(previous,{opacity:0,duration:1.3});
-
-          timer.restart(true);
-        });
+        return()=>window.clearInterval(timer);
       }
-
-      gsap.to(".mq div",{
-        xPercent:-50,
-        ease:"none",
-        duration:34,
-        repeat:-1
-      });
     });
 
     return()=>ctx.revert();
   },[]);
 
-  const words = MENU.map(m=>m[L==="ar"?3:2]);
-  const marquee = words.concat(words,words,words);
-
-  const socials = [
+  const socials=[
     ["https://www.instagram.com/zirl.ex","ig","Instagram Zirlex"],
     ["https://x.com/Zirlexxx","arrow","X Zirlex"],
     ["https://www.facebook.com/share/1CukK26ADf/","arrow","Facebook Zirlex"]
   ];
 
   return html`
+
     <${Navigation}
       t=${t}
       L=${L}
@@ -863,30 +864,31 @@ function App() {
       setOpen=${setOpen}
       active=${active}
       sc=${sc}
-      hide=${hide}
     />
 
     <main id="main" inert=${open}>
+
       <${Hero} t=${t}/>
 
       <${VideoScene} L=${L}/>
 
-      <div className="mq" aria-hidden="true">
-        <div>
-          ${marquee.map(word=>html`<span>${word}</span>`)}
-        </div>
-      </div>
-
       <${MenuSection} t=${t} L=${L}/>
+
       <${Feature} t=${t} L=${L}/>
+
       <${Reservation} t=${t} L=${L}/>
+
       <${Gallery} t=${t}/>
+
       <${Reviews} t=${t}/>
+
       <${Contact} t=${t}/>
+
     </main>
 
     <footer>
       <div className="wrap">
+
         <div className="ft">
           <b>Square Coffee</b>
 
@@ -909,12 +911,12 @@ function App() {
               href=${url}
               target="_blank"
               rel="noreferrer"
-              aria-label=${label}
-            >
+              aria-label=${label}>
               <${Icon} name=${icon}/>
             </a>
           `)}
         </div>
+
       </div>
     </footer>
 
@@ -924,7 +926,9 @@ function App() {
         ${t.call}
       </a>
 
-      <a className="p" href="#reservation">${t.n5}</a>
+      <a className="p" href="#reservation">
+        ${t.n5}
+      </a>
 
       <a href=${MAPS} target="_blank" rel="noreferrer">
         <${Icon} name="pin"/>
@@ -935,25 +939,15 @@ function App() {
     <button
       className=${"top"+(top?" on":"")}
       aria-label="Back to top"
-      onClick=${()=>window.scrollTo({top:0,behavior:"smooth"})}
-    >
+      onClick=${()=>window.scrollTo({top:0,behavior:"smooth"})}>
       <${Icon} name="up" stroke=${true}/>
     </button>
 
-    <div className="cur" aria-hidden="true"></div>
-
-    <div className="curtain">
-      <img src=${URLS.logo} alt=""/>
-    </div>
   `;
-}
-
-function ErrorBoundary({children}) {
-  return children;
 }
 
 ReactDOM.createRoot(
   document.getElementById("root")
 ).render(
-  html`<${ErrorBoundary}><${App}/></${ErrorBoundary}>`
+  html`<${App}/>`
 );
