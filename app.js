@@ -260,107 +260,6 @@ function Hero({t}) {
   `;
 }
 
-/*
-  SCROLL CONTROLLED VIDEO
-  الفيديو لا يعمل تلقائياً.
-  موضع السكرول هو الذي يتحكم في currentTime.
-  النزول = تقدم الفيديو.
-  الصعود = رجوع الفيديو.
-*/
-
-function VideoScene({L}) {
-  const sectionRef = useRef(null);
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    const section = sectionRef.current;
-
-    if (!video || !section) return;
-
-    let frame = 0;
-    let duration = 0;
-    let lastTime = -1;
-
-    const update = () => {
-      if (!duration || !Number.isFinite(duration)) return;
-
-      const rect = section.getBoundingClientRect();
-      const travel = section.offsetHeight - window.innerHeight;
-
-      const progress = Math.min(
-        1,
-        Math.max(0, -rect.top / Math.max(travel, 1))
-      );
-
-      const target = progress * duration;
-
-      if (Math.abs(target - lastTime) > 0.035) {
-        lastTime = target;
-
-        try {
-          video.currentTime = target;
-        } catch (error) {
-          // The browser may not be ready to seek yet.
-        }
-      }
-    };
-
-    const requestUpdate = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-
-    const onMetadata = () => {
-      duration = video.duration;
-      requestUpdate();
-    };
-
-    video.addEventListener("loadedmetadata", onMetadata);
-    video.addEventListener("durationchange", onMetadata);
-
-    window.addEventListener("scroll", requestUpdate, {passive:true});
-    window.addEventListener("resize", requestUpdate);
-
-    if (video.readyState >= 1) {
-      onMetadata();
-    }
-
-    return () => {
-      cancelAnimationFrame(frame);
-
-      video.removeEventListener("loadedmetadata", onMetadata);
-      video.removeEventListener("durationchange", onMetadata);
-
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-    };
-  }, []);
-
-  return html`
-    <section
-      className="video-scene"
-      ref=${sectionRef}
-      aria-label=${L==="ar" ? "فيديو يتحرك مع التمرير" : "Scroll-controlled video"}>
-
-      <div className="video-frame">
-        <video
-          ref=${videoRef}
-          className="coffee-video"
-          muted
-          playsInline
-          preload="auto"
-          poster="front.jpg">
-
-          <source src="coffee-scene.mp4" type="video/mp4"/>
-        </video>
-
-        <div className="video-overlay"></div>
-      </div>
-    </section>
-  `;
-}
-
 function MenuSection({t,L}) {
   const [cat,setCat] = useState("all");
   const rail = useRef(null);
@@ -869,8 +768,6 @@ function App() {
     <main id="main" inert=${open}>
 
       <${Hero} t=${t}/>
-
-      <${VideoScene} L=${L}/>
 
       <${MenuSection} t=${t} L=${L}/>
 
